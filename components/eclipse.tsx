@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export type DotEclipseProps = {
+export type EclipseProps = {
   /** Main dot color. */
   color?: string;
   /** Color of the crescent's outer edge and tips. */
@@ -27,7 +27,7 @@ export type DotEclipseProps = {
   className?: string;
 };
 
-type Settings = Required<Omit<DotEclipseProps, "className" | "background">>;
+type Settings = Required<Omit<EclipseProps, "className" | "background">>;
 
 const FULL_CIRCLE = Math.PI * 2;
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -500,7 +500,7 @@ function createEclipse(canvas: HTMLCanvasElement, getSettings: () => Settings) {
   };
 }
 
-export default function DotEclipse({
+export default function Eclipse({
   color = "#f5f0e8",
   accent = "#ff5414",
   background = "#050506",
@@ -512,7 +512,7 @@ export default function DotEclipse({
   spring = 14,
   interactive = true,
   className,
-}: DotEclipseProps) {
+}: EclipseProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const eclipseRef = useRef<ReturnType<typeof createEclipse>>(null);

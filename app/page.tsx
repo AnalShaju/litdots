@@ -1,9 +1,9 @@
-import DotEclipse from "@/components/dots/dot-eclipse";
+import Eclipse from "@/components/eclipse";
 
 export default function Home() {
   return (
     <main className="h-dvh w-full overflow-hidden">
-      <DotEclipse />
+      <Eclipse />
     </main>
   );
 }

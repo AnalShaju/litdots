@@ -6,17 +6,17 @@ Animations made of dots, for React.
 
 ## How to use it
 
-Copy [`components/dots/dot-eclipse.tsx`](components/dots/dot-eclipse.tsx) into your project. It needs only React, and a browser with WebGL.
+Copy [`components/eclipse.tsx`](components/eclipse.tsx) into your project. It needs only React, and a browser with WebGL.
 
 The eclipse fills its parent, so give the parent a height:
 
 ```tsx
-import DotEclipse from "./components/dots/dot-eclipse";
+import Eclipse from "./components/eclipse";
 
 export default function Example() {
   return (
     <div style={{ height: "100vh" }}>
-      <DotEclipse accent="#ff5414" spring={14} />
+      <Eclipse accent="#ff5414" spring={14} />
     </div>
   );
 }
@@ -54,6 +54,18 @@ npm run dev
 ```
 
 Open http://localhost:3000 to see the eclipse, or http://localhost:3000/lab to try the props with sliders.
+
+## Project structure
+
+```
+components/       the library: one file per animation
+  eclipse.tsx
+app/              the website
+  page.tsx        shows the eclipse full screen
+  lab/page.tsx    the eclipse with sliders for its props
+  layout.tsx      page title and font
+  globals.css     Tailwind and the page colors
+```
 
 ## License
 

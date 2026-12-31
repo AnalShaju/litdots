@@ -2,10 +2,10 @@
 
 import { DialRoot, useDialKit } from "dialkit";
 import "dialkit/styles.css";
-import DotEclipse from "@/components/dots/dot-eclipse";
+import Eclipse from "@/components/eclipse";
 
 export default function Lab() {
-  const values = useDialKit("Dot Eclipse", {
+  const values = useDialKit("Eclipse", {
     color: { type: "color", default: "#f5f0e8", allowGradient: false },
     accent: { type: "color", default: "#ff5414", allowGradient: false },
     background: { type: "color", default: "#050506", allowGradient: false },
@@ -20,7 +20,7 @@ export default function Lab() {
 
   return (
     <main className="h-dvh w-full overflow-hidden">
-      <DotEclipse {...values} />
+      <Eclipse {...values} />
       <DialRoot />
     </main>
   );
