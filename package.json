@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "dialkit": "^3.0.2",
+    "input-otp": "^1.5.0",
+    "motion": "^15.1.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

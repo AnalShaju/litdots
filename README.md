@@ -88,6 +88,57 @@ Only `children` and `label` are required.
 | `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | Auto follows a `dark` or `light` class (or `data-theme`) on `<html>`, then the system. |
 | `className` | `string` | none | Extra CSS classes for the wrapper. Padding set here closes with the card. |
 
+## Code input
+
+A field for a one-time code. A tile slides from place to place while you type. If the code is right, the places join, blue grain sweeps across and the field shrinks into "Verified". If it is wrong, the digits get knocked over and fall out, and you can try again.
+
+Phones can fill in the code from a message, and pasting works with spaces and dashes. Screen readers hear if the code was right or wrong. If the visitor prefers reduced motion, the field changes without any movement.
+
+Copy [`components/code-input.tsx`](components/code-input.tsx) into your project. It needs React 19, Tailwind CSS v4 and two packages:
+
+- [`motion`](https://www.npmjs.com/package/motion) for the movement
+- [`input-otp`](https://www.npmjs.com/package/input-otp) for typing, pasting and autofill
+
+```bash
+npm install motion input-otp
+```
+
+Then check the code in `onComplete`:
+
+```tsx
+"use client";
+
+import CodeInput from "./components/code-input";
+
+export default function Example() {
+  return (
+    <CodeInput
+      onComplete={async (code) => {
+        const response = await fetch("/api/verify", { method: "POST", body: code });
+        return response.ok;
+      }}
+    />
+  );
+}
+```
+
+After a right code the field stays on "Verified". To start again, give it a new `key`.
+
+### Props
+
+Only `onComplete` is required.
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `onComplete` | `(code: string) => boolean \| Promise<boolean>` | required | Gets the full code. Return `true` if it is right. An error counts as wrong. |
+| `length` | `number` | `6` | Number of digits, from 4 to 8. |
+| `successText` | `string` | `"Verified"` | Shown when the code is right. |
+| `errorText` | `string` | `"That code isn’t right. Try again."` | Shown under the field when the code is wrong. |
+| `accent` | `string` | `"#006eff"` | Color of the cursor, the ring and the grain. Any CSS color, also `var(--primary)`. In dark mode, one that is too dark to see is made lighter. In light mode, a very light one is made darker for the cursor and the ring. |
+| `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | Auto follows a `dark` or `light` class (or `data-theme`) on `<html>`, then the system. |
+| `disabled` | `boolean` | `false` | Turns the field off. |
+| `className` | `string` | none | Extra CSS classes for the wrapper. |
+
 ## Run it locally
 
 You need Node.js 20.9 or newer.
@@ -104,6 +155,7 @@ Then open:
 - http://localhost:3000 to see the eclipse
 - http://localhost:3000/lab to try its props with sliders
 - http://localhost:3000/delete to see the delete button
+- http://localhost:3000/code-input to see the code input
 
 ## Project structure
 
@@ -111,10 +163,12 @@ Then open:
 components/       the library: one file per animation
   eclipse.tsx
   delete-button.tsx
+  code-input.tsx
 app/              the website
   page.tsx        shows the eclipse full screen
   lab/page.tsx    the eclipse with sliders for its props
   delete/page.tsx the delete button on a card
+  code-input/page.tsx the code input
   layout.tsx      page title and font
   globals.css     Tailwind and the page colors
 ```
