@@ -134,7 +134,7 @@ Only `onComplete` is required.
 | `length` | `number` | `6` | Number of digits, from 4 to 8. |
 | `successText` | `string` | `"Verified"` | Shown when the code is right. |
 | `errorText` | `string` | `"That code isn’t right. Try again."` | Shown under the field when the code is wrong. |
-| `accent` | `string` | `"#006eff"` | Color of the cursor, the ring and the grain. Any CSS color, also `var(--primary)`. In dark mode, one that is too dark to see is made lighter. In light mode, a very light one is made darker for the cursor and the ring. |
+| `accent` | `string` | `"#006eff"` | Color of the cursor, the ring and the grain. Any CSS color, also `var(--primary)`. In dark mode, one that is too dark to see is made lighter. In light mode, one that is too light to see on white is made darker for the cursor and the ring. |
 | `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | Auto follows a `dark` or `light` class (or `data-theme`) on `<html>`, then the system. |
 | `disabled` | `boolean` | `false` | Turns the field off. |
 | `className` | `string` | none | Extra CSS classes for the wrapper. |

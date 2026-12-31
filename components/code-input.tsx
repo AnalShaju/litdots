@@ -23,8 +23,8 @@ export type CodeInputProps = {
   errorText?: string;
   /**
    * Color of the cursor, the ring and the grains. Any CSS color, also var(--primary).
-   * One that is too dark to see in dark mode is made lighter. In light mode, a very light one
-   * is made darker for the cursor and the ring.
+   * One that is too dark to see in dark mode is made lighter. In light mode, one that is
+   * too light to see on white is made darker for the cursor and the ring.
    */
   accent?: string;
   /** "auto" checks <html> first, then the system. */
@@ -99,20 +99,19 @@ const DARK = `
 
 // White text needs an accent darker than .25 (relative luminance). On a lighter one all three
 // channels below drop to almost black. Being CSS, this follows every change of theme or accent.
-const ON_ACCENT = "clamp(.0033, (.25 - (.2126 * r + .7152 * g + .0722 * b)) * 1000, 1)";
+const LUMINANCE = "(.2126 * r + .7152 * g + .0722 * b)";
+const ON_ACCENT = `clamp(.0033, (.25 - ${LUMINANCE}) * 1000, 1)`;
 
-// The ring and the cursor lie on white in light mode, where an accent like yellow is hard to see.
-// Lightness .75 and up drops to .62 for these two. Anything darker, like a normal green, stays.
-const RING_LIGHTNESS = "min(l, .62 + max(0, .75 - l) * 1000)";
+// The ring and the cursor lie on a white tile in light mode and need 3:1 contrast there, which is a
+// luminance of .3. A lighter accent is dimmed to just under that. A darker one is multiplied by 1.
+const DIM = `min(1, .298 / max(.001, ${LUMINANCE}))`;
 const STYLES = `
 [data-code-input] {
   --code-accent: var(--code-accent-prop);
   --code-ring: var(--code-accent);
   --code-on-accent: #fff;
-  @supports (color: oklch(from red l c h)) {
-    --code-ring: oklch(from var(--code-accent) ${RING_LIGHTNESS} c h);
-  }
   @supports (color: color(from red srgb-linear r g b)) {
+    --code-ring: color(from var(--code-accent) srgb-linear calc(r * ${DIM}) calc(g * ${DIM}) calc(b * ${DIM}));
     --code-on-accent: color(from var(--code-accent) srgb-linear ${ON_ACCENT} ${ON_ACCENT} ${ON_ACCENT});
   }
 }
